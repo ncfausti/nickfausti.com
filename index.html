@@ -96,6 +96,49 @@
       }
     }
 
+    /* Parla feature */
+    .parla-hero {
+      width: 100%;
+      max-width: 820px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .parla-shots {
+      display: flex;
+      gap: 0.75rem;
+      overflow-x: auto;
+      padding: 0.5rem 0 1rem;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+    }
+    .parla-shots img {
+      height: 380px;
+      width: auto;
+      flex-shrink: 0;
+      border-radius: 12px;
+      cursor: pointer;
+      scroll-snap-align: start;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .parla-shots img:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    }
+    .parla-features {
+      max-width: 820px;
+      padding-left: 1.25rem;
+    }
+    .parla-features li {
+      margin-bottom: 0.4rem;
+    }
+    @media (max-width: 575px) {
+      .parla-shots img {
+        height: 300px;
+      }
+    }
+
     /* Lightbox */
     .lightbox-overlay {
       display: none;
@@ -241,10 +284,14 @@
           <strong>Current Projects:</strong>
           <div class="mt-3" style="margin-bottom: 2rem;">
             <div class="project-item">
-              <img src="/langley-screen.png" alt="Parla Screenshot" class="project-thumbnail" onclick="openLightbox(this.src)">
+              <img src="/img/parla/rome.jpg" alt="Parla: the Colosseum in the 3D Rome world" class="project-thumbnail" onclick="openLightbox(this.src)">
               <div class="project-content">
-                <a href="https://www.heylangley.com" target="_blank"><strong>Parla</strong></a><br>
-                Language learning partner w/ Speech-to-Text and TTS synthesis using LLMs
+                <a href="https://www.parlanow.com" target="_blank"><strong>Parla</strong></a><br>
+                A language-learning game: walk a 3D city, stop anyone on the street, and talk your way
+                through it out loud. 26 languages, a city for each.
+                <a href="https://www.parlanow.com" target="_blank">Web</a> and
+                <a href="https://apps.apple.com/us/app/parla-speak-like-a-local/id6782475476" target="_blank">iOS</a>
+                &middot; <a class="js-scroll-trigger" href="#parla">more below</a>
               </div>
             </div>
             <div class="project-item">
@@ -604,6 +651,40 @@
     <section class="resume-section p-3 p-lg-5 d-flex align-items-center" id="projects">
       <div class="w-100">
         <h2 class="mb-5">Projects</h2>
+        <div id="parla" class="mb-5">
+          <h3 class="mb-0">Parla</h3>
+          <div class="subheading mb-3">Walk the city. Learn the language.</div>
+          <img src="/img/parla/feature.jpg" alt="Parla: walk the city, learn the language" class="parla-hero mb-3" onclick="openLightbox(this.src)">
+          <p style="max-width: 820px;">
+            Parla is a language-learning game built around the way a traveller actually picks up a
+            language: by walking into places and talking. Each language gets its own low-poly 3D city,
+            modelled on the real one &mdash; Rome around the Colosseum, Paris from the Trocad&eacute;ro,
+            Tokyo at Kaminarimon, Manhattan, the Central Axis of Beijing &mdash; and you learn by
+            moving through it and speaking out loud.
+          </p>
+          <ul class="parla-features">
+            <li><strong>Stop anyone on the street.</strong> Passers-by greet you in the language; ask the way, tell them where you're going, or keep chatting in a live spoken conversation.</li>
+            <li><strong>Tap anything, hear its name.</strong> Landmarks, market produce and caf&eacute; objects all speak: hear it, say it back, then see it used in a sentence.</li>
+            <li><strong>Places, not levels.</strong> Caf&eacute;, market, directions, hotel, health and more &mdash; each one ends in a conversation you have to hold to earn its passport stamp.</li>
+            <li><strong>Kit, your travelling companion.</strong> A fox in a bucket hat who listens, helps you think, and never nags about streaks.</li>
+            <li><strong>26 languages, a city for each</strong>, with one spaced-repetition memory (FSRS) behind the world, the audio lessons and the flashcards.</li>
+          </ul>
+          <p style="max-width: 820px;">
+            Under the hood it's Next.js and three.js on the web and a native iOS app, with real-time
+            voice over Gemini Live, Supabase, and 3D assets produced by my own AssetForge pipeline.
+            Play it at <a href="https://www.parlanow.com" target="_blank">parlanow.com</a> or on
+            <a href="https://apps.apple.com/us/app/parla-speak-like-a-local/id6782475476" target="_blank">iOS</a>.
+          </p>
+          <div class="parla-shots">
+          <img src="/img/parla/world-01.jpg" alt="Parla screenshot: Walk the city. Learn the language. The Colosseum in the Rome world." loading="lazy" onclick="openLightbox(this.src)">
+          <img src="/img/parla/world-02.jpg" alt="Parla screenshot: Stop anyone. Start talking. A police officer in Paris asks if you are looking for your way." loading="lazy" onclick="openLightbox(this.src)">
+          <img src="/img/parla/world-03.jpg" alt="Parla screenshot: Order the coffee. Out loud. Inside the café with Kit the fox." loading="lazy" onclick="openLightbox(this.src)">
+          <img src="/img/parla/world-04.jpg" alt="Parla screenshot: Tap anything. Hear its name. A tomato at the market stall." loading="lazy" onclick="openLightbox(this.src)">
+          <img src="/img/parla/world-05.jpg" alt="Parla screenshot: 26 languages. A city for each." loading="lazy" onclick="openLightbox(this.src)">
+          <img src="/img/parla/world-06.jpg" alt="Parla screenshot: Ask the way. Get an answer. Asking a passer-by in Paris for directions." loading="lazy" onclick="openLightbox(this.src)">
+          <img src="/img/parla/world-07.jpg" alt="Parla screenshot: Every landmark is a lesson. Kaminarimon in Tokyo." loading="lazy" onclick="openLightbox(this.src)">
+          </div>
+        </div>
         <iframe src="swarm.html" style="width: 100%; height: 800px; border: none;"></iframe>
       </div>
     </section>
