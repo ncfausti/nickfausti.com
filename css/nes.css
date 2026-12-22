@@ -176,6 +176,10 @@ html.nes .project-thumbnail {
   transition: none;
 }
 html.nes .project-thumbnail:hover { transform: none; box-shadow: 0 0 0 var(--nes-px) var(--nes-yellow); }
+html.nes .parla-hero,
+html.nes .parla-shots img { border-radius: 0; box-shadow: 0 0 0 var(--nes-px) var(--nes-white); image-rendering: auto; }
+html.nes .parla-shots { padding: 0.5rem var(--nes-px) 1rem; gap: 1rem; }
+html.nes .parla-shots img:hover { transform: none; box-shadow: 0 0 0 var(--nes-px) var(--nes-yellow); }
 
 /* ---------- buttons ---------- */
 
